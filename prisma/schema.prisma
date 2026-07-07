@@ -1,0 +1,19 @@
+// Groomsmen HQ — Prisma schema
+//
+// Phase 0 wires the database connection only. The full data model from
+// SPEC.md section 6 (users, tasks, task_updates, reminders, auth tokens)
+// is added in Phase 1.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // Pooled connection (used at runtime by the serverless functions).
+  url      = env("DATABASE_URL")
+  // Direct connection (used by `prisma migrate`). On Neon this is the
+  // non-pooled URL; if your host has no separate direct URL, set it equal
+  // to DATABASE_URL.
+  directUrl = env("DIRECT_URL")
+}
